@@ -1,11 +1,11 @@
 import { Colors } from "@/constant/Colors";
 import { useColorScheme, View } from "react-native";
 
-function ThemeView() {
+function ThemeView({ style, ...props }: { style?: any }) {
     const colorScheme = useColorScheme();
-    const theme = Colors[colorScheme as keyof typeof Colors] ?? Colors.light;
+    //@ts-ignore
+    const theme = Colors[colorScheme] ?? Colors.light;
     return (
-        <View>
-        </ View>
+        <View style={[{ backgroundColor: theme.background, }, style]} {...props} />
     )
 }

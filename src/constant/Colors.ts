@@ -7,6 +7,9 @@ export const Colors = {
         background: '#000000',
         iconColor: '#FFFFFF',
         color: '#FFFFFF',
+        navBackground: '#000000',
+        iconColorFocused: '#FFFFFF',
+        uiBackground: '#000000',
 
     },
     light: {
@@ -15,6 +18,9 @@ export const Colors = {
         background: '#FFFFFF',
         iconColor: '#000000',
         color: '#000000',
+        navBackground: '#FFFFFF',
+        iconColorFocused: '#000000',
+        uiBackground: '#FFFFFF',
 
     }
 } as const;
