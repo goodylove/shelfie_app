@@ -1,9 +1,10 @@
+import ThemeView from "@/components/ThemeView";
 import { Text, View } from "react-native";
 
 function Contact() {
     return (
         <View>
-            <Text> Contact </Text>
+            <Text > Contact </Text>
         </View>
     )
 }

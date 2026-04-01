@@ -1,26 +1,30 @@
 export const Colors = {
-    primary: '#007AFF',
-    warning: '#FF9500',
+    primary: '#4F46E5', // modern indigo (cleaner than iOS blue)
+    warning: '#F59E0B',
+
     dark: {
-        title: '#FFFFFF',
-        text: '#FFFFFF',
-        background: '#000000',
-        iconColor: '#FFFFFF',
-        color: '#FFFFFF',
-        navBackground: '#000000',
-        iconColorFocused: '#FFFFFF',
-        uiBackground: '#000000',
+        title: '#F9FAFB',
+        text: '#E5E7EB',
+        background: '#0B0F19',
+        color: '#E5E7EB',
 
+        navBackground: '#111827',
+        uiBackground: '#1F2937',
+
+        iconColor: '#9CA3AF',
+        iconColorFocused: '#4F46E5',
     },
-    light: {
-        title: '#000000',
-        text: '#000000',
-        background: '#FFFFFF',
-        iconColor: '#000000',
-        color: '#000000',
-        navBackground: '#FFFFFF',
-        iconColorFocused: '#000000',
-        uiBackground: '#FFFFFF',
 
+    light: {
+        title: '#111827',
+        text: '#374151',
+        background: '#F9FAFB',
+        color: '#374151',
+
+        navBackground: '#FFFFFF',
+        uiBackground: '#F3F4F6',
+
+        iconColor: '#6B7280',
+        iconColorFocused: '#4F46E5',
     }
 } as const;
