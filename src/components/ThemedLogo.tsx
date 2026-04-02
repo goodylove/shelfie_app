@@ -1,13 +1,13 @@
 import { Image, useColorScheme } from "react-native"
-import LogoDark from "@/assets/images/lo.png"
+import Logo from "@/assets/images/logo.png"
 
 
 function ThemedLogo({ ...props }: { style?: any }) {
 
     const colorScheme = useColorScheme();
-    const logoColor = colorScheme === "dark" ? LogoDark : LogoDark;
+
     return (
-        <Image source={logoColor} {...props} />
+        <Image source={Logo} {...props} />
     )
 }
 export default ThemedLogo
