@@ -17,9 +17,9 @@ export default function Home() {
         <Text style={styles.subTitle} >Reading list </Text>
       </ThemedText>
       <Spacer />
-      <Link style={styles.link} href="/about">About</Link>
+      <Link style={styles.link} href="/login">Login</Link>
       <Spacer />
-      <Link style={styles.link} href="/contact" >Contact</Link>
+      <Link style={styles.link} href="/register" >Register</Link>
     </ThemeView>
   );
 }

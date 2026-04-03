@@ -18,9 +18,9 @@ export default function RootLayout() {
       />
       <Stack   >
 
+        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
         <Stack.Screen name="index" options={{ headerTitle: "Home" }} />
-        <Stack.Screen name="about" options={{ headerTitle: "About", headerShown: true }} />
-        <Stack.Screen name="contact" options={{ headerTitle: "Contact" }} />
+
       </Stack>
 
     </ >

@@ -17,7 +17,7 @@ export const Colors = {
 
     light: {
         title: '#111827',
-        text: '#374151',
+        text: '#373951',
         background: '#F9FAFB',
         color: '#374151',
 
