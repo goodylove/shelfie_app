@@ -23,7 +23,7 @@ function Login() {
             <Spacer height={40} />
 
             <ThemedButton onPress={handleLogin}>
-                <Text style={{ color: "#f2f2f2" }}>Login</Text>
+                <Text style={{ color: "#f2f2f2" }}>Login</Text>   
             </ThemedButton>
             <Spacer height={40} />
             <Link href="/register">
