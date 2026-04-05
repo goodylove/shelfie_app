@@ -5,10 +5,10 @@ import { StyleSheet } from "react-native"
 
 function Books() {
     return (
-        <ThemeView style={styles.container}>
+        <ThemeView style={styles.container} safe={true}>
 
             <ThemedText title={true} style={styles.title}>
-                Books
+                Read Books
             </ThemedText>
 
             <Spacer />
@@ -22,7 +22,7 @@ export default Books
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        justifyContent: "center",
+        // justifyContent: "center",
         alignItems: "center",
 
     },

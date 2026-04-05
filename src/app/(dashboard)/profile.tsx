@@ -20,7 +20,7 @@ function Profile() {
     )
 }
 
-export default Create
+export default Profile
 
 const styles = StyleSheet.create({
     container: {

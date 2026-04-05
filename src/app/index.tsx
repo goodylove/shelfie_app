@@ -20,6 +20,8 @@ export default function Home() {
       <Link style={styles.link} href="/login">Login</Link>
       <Spacer />
       <Link style={styles.link} href="/register" >Register</Link>
+      <Spacer />
+      <Link style={styles.link} href="/profile" >Profile</Link>
     </ThemeView>
   );
 }
