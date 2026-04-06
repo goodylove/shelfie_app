@@ -5,9 +5,14 @@ import ThemedTextInput from "@/components/ThemedTextInput";
 import ThemeView from "@/components/ThemeView";
 import { Colors } from "@/constant/Colors";
 import { Link } from "expo-router";
+import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 function Register() {
+    const [name, setName] = React.useState("");
+    const [email, setEmail] = React.useState("");
+    const [password, setPassword] = React.useState("");
+    const [confirmPassword, setConfirmPassword] = React.useState("");
     const handleRegister = () => {
         console.log("Register");
     };
@@ -24,13 +29,13 @@ function Register() {
                     Start your reading journey
                 </ThemedText>
                 <Spacer height={40} />
-                <ThemedTextInput style={styles.input} placeholder="Enter your name" />
+                <ThemedTextInput style={styles.input} placeholder="Enter your name" value={name} onChangeText={setName} />
                 <Spacer height={15} />
-                <ThemedTextInput style={styles.input} placeholder="Email address" keyboardType="email-address" />
+                <ThemedTextInput style={styles.input} placeholder="Email address" keyboardType="email-address" value={email} onChangeText={setEmail} />
                 <Spacer height={15} />
-                <ThemedTextInput style={styles.input} placeholder="Password" secureTextEntry={true} />
+                <ThemedTextInput style={styles.input} placeholder="Password" secureTextEntry={true} value={password} onChangeText={setPassword} />
                 <Spacer height={15} />
-                <ThemedTextInput style={styles.input} placeholder="Confirm Password" secureTextEntry={true} />
+                <ThemedTextInput style={styles.input} placeholder="Confirm Password" secureTextEntry={true} value={confirmPassword} onChangeText={setConfirmPassword} />
                 <Spacer height={25} />
                 <ThemedButton onPress={handleRegister}>
                     <Text style={{ color: "#f2f2f2", textAlign: "center" }}>Register</Text>
