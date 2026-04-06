@@ -18,7 +18,7 @@ function ThemeView({ style, safe = false, ...props }: { style?: any, safe?: bool
 
     const insets = useSafeAreaInsets()
     return (
-        <View style={[{ backgroundColor: theme.background, paddingTop: insets.top, paddingBottom: insets.bottom }, style]} {...props} />
+        <View style={[{ backgroundColor: theme.background, paddingTop: insets.top, paddingBottom: insets.bottom, }, style]} {...props} />
     )
 }
 export default ThemeView;
