@@ -3,7 +3,11 @@ import { Pressable, StyleSheet } from "react-native";
 
 function ThemedButton({ style, ...props }: any) {
     return (
-        <Pressable style={({ pressed }) => [styles.btn, pressed && styles.Pressed, style]} {...props} />
+        // <Pressable style={({ pressed }) => [styles.btn, pressed && styles.Pressed, style]} {...props} />
+        <Pressable
+            style={[styles.btn, style]}
+            {...props}
+        />
 
 
     )
