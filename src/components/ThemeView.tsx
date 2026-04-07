@@ -4,9 +4,10 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 function ThemeView({ style, safe = false, ...props }: { style?: any, safe?: boolean; children?: React.ReactNode }) {
     const colorScheme = useColorScheme();
+    const insets = useSafeAreaInsets()
     //@ts-ignore
     const theme = Colors[colorScheme] ?? Colors.light;
-    console.log("theme", theme)
+
 
 
     if (!safe) {
@@ -16,7 +17,7 @@ function ThemeView({ style, safe = false, ...props }: { style?: any, safe?: bool
     }
 
 
-    const insets = useSafeAreaInsets()
+
     return (
         <View style={[{ backgroundColor: theme.background, paddingTop: insets.top, paddingBottom: insets.bottom, }, style]} {...props} />
     )

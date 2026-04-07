@@ -4,6 +4,7 @@ import ThemedText from "@/components/ThemedText";
 import ThemedTextInput from "@/components/ThemedTextInput";
 import ThemeView from "@/components/ThemeView";
 import { Colors } from "@/constant/Colors";
+import userStore from "@/store/UserStore";
 import { Link } from "expo-router";
 import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
@@ -13,8 +14,15 @@ function Register() {
     const [email, setEmail] = React.useState("");
     const [password, setPassword] = React.useState("");
     const [confirmPassword, setConfirmPassword] = React.useState("");
+
+    const { register, user } = userStore();
+    
     const handleRegister = () => {
-        console.log("Register");
+        if (password !== confirmPassword) {
+            console.error("Passwords do not match");
+            return;
+        }
+        register(name, email, password);
     };
     return (
         <ThemeView style={styles.container} safe={true}>

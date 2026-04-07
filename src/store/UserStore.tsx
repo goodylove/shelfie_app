@@ -27,10 +27,7 @@ const userStore = create<UserStore>((set, get) => ({
     ...initialState,
     login: async (email, password) => {
         try {
-            await account.createEmailPasswordSession({
-                email,
-                password,
-            });
+            await account.createEmailPasswordSession(email, password,);
             const user = await account.get();
             set({
                 user: { id: user.$id, name: user.name, email: user.email, password },

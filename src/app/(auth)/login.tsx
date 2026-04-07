@@ -4,6 +4,7 @@ import ThemedLogo from "@/components/ThemedLogo";
 import ThemedText from "@/components/ThemedText";
 import ThemedTextInput from "@/components/ThemedTextInput";
 import ThemeView from "@/components/ThemeView";
+import userStore from "@/store/UserStore";
 import { Link } from "expo-router";
 import React from "react";
 import { Keyboard, StyleSheet, Text, TouchableWithoutFeedback, View } from "react-native";
@@ -11,9 +12,14 @@ import { Keyboard, StyleSheet, Text, TouchableWithoutFeedback, View } from "reac
 function Login() {
     const [email, setEmail] = React.useState("");
     const [password, setPassword] = React.useState("");
+
+
+    const { login, user } = userStore();
     const handleLogin = () => {
-        console.log("Login");
+        login(email, password);
     };
+
+    console.log("user", user)
     return (
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
             <ThemeView style={styles.container}>
