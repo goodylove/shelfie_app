@@ -3,6 +3,7 @@ import React from "react";
 
 import { useUser } from "@/context/userContext";
 import { Text } from "react-native";
+import ThemedLoader from "../ThemeLoader";
 
 const GuestOnly = ({ children }: { children: React.ReactNode }) => {
     const { user, authChecked } = useUser();
@@ -16,7 +17,7 @@ const GuestOnly = ({ children }: { children: React.ReactNode }) => {
     }, [user, authChecked]);
 
     if (!authChecked || user) {
-        return <Text>Loading</Text>;
+        return <ThemedLoader />
     }
 
     return children;
