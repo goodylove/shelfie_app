@@ -1,4 +1,4 @@
-import { Client, Account, ID, Models, Avatars } from 'react-native-appwrite';
+import { Client, Account, ID, Models, Avatars, Databases } from 'react-native-appwrite';
 
 console.log("ENV CHECK:", process.env.EXPO_PUBLIC_APPWRITE_ENDPOINT);
 
@@ -33,3 +33,4 @@ const client = createClient();
 
 export const account = new Account(client);
 export const avatars = new Avatars(client);
+export const database = new Databases(client)
