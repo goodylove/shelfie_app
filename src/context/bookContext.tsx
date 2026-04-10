@@ -9,7 +9,7 @@ interface BookContextType {
     createBook: (book: Books) => Promise<void>;
     getBooks: () => Promise<void>;
     getBookById: (bookId: string) => Promise<void>;
-    updateBook: (bookId: string, updatedBook: Books) => Promise<void>;
+    updateBook: (bookId: string, updatedBook: Books) => Promise<void>; 
     deleteBook: (bookId: string) => Promise<void>;
 }
 interface Books {
