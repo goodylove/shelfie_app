@@ -4,6 +4,7 @@ import ContextProvider from "@/context/userContext";
 import { Stack } from "expo-router";
 import React from "react";
 import { StatusBar } from "react-native";
+import Toast from "react-native-toast-message";
 
 
 export default function RootLayout() {
@@ -27,7 +28,7 @@ export default function RootLayout() {
 
         </Stack>
       </BookProvider>
-
+      <Toast position="top" />
     </ContextProvider >
   )
 }

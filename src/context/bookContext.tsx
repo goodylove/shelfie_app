@@ -1,6 +1,6 @@
-import { createContext, useState } from "react";
+import React, { createContext, useContext, useState } from "react";
 import { databases } from "../../lib/appwrite";
-import { ID, Permission, Role } from "react-native-appwrite";
+import { ID, Permission, Query, Role } from "react-native-appwrite";
 import { useUser } from "./userContext";
 
 interface BookContextType {
@@ -15,13 +15,12 @@ interface Books {
   title: string;
   author: string;
   description: string;
-  userId: string;
 }
 
 const BookContext = createContext<BookContextType | null>(null);
 
 function BookProvider({ children }: { children: React.ReactNode }) {
-  const [books, setBooks] = useState<Books[]>([]);
+  const [books, setBooks] = useState<any>([]);
   const { user } = useUser();
 
   async function createBook(book: Books) {
@@ -43,13 +42,37 @@ function BookProvider({ children }: { children: React.ReactNode }) {
     }
   }
 
-  async function getBooks() { }
+  async function getBooks() {
+    try {
+      const res = await databases.listDocuments({
+        databaseId: process.env.EXPO_PUBLIC_APPWRITE_DATABASE_ID ?? "",
+        collectionId:
+          process.env.EXPO_PUBLIC_APPWRITE_BOOKS_COLLECTION_ID ?? "",
+        queries: [Query.equal("userId", user.$id)],
+      });
 
-  async function getBookById() { }
-  async function updateBook(bookId: string, updatedBook: Books) { }
+      setBooks(res.documents);
+      console.log(books);
+    } catch (error) {
+      console.log(error);
+    }
+  }
 
-  async function deleteBook(bookId: string) { }
+  async function getBookById() {}
+  async function updateBook(bookId: string, updatedBook: Books) {}
 
+  async function deleteBook(bookId: string) {}
+
+  React.useEffect(() => {
+    if (!user) {
+      setBooks([]);
+      return;
+    }
+
+    (async () => {
+      await getBooks();
+    })();
+  }, [user]);
   return (
     <BookContext.Provider
       value={{
@@ -69,7 +92,7 @@ function BookProvider({ children }: { children: React.ReactNode }) {
 export default BookProvider;
 
 export const useBooks = () => {
-  const context = createContext(BookContext);
+  const context = useContext(BookContext);
   if (!context) {
     throw new Error("useBooks must be used within a BookProvider");
   }

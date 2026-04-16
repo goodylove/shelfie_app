@@ -45,8 +45,8 @@ const styles = StyleSheet.create({
         textTransform: "capitalize",
     },
     subTitle: {
-        fontSize: 11,
-        fontWeight: "bold",
+        fontSize: 14,
+        fontWeight: "normal",
     },
     btn: {
         width: 200,
