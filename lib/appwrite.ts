@@ -11,6 +11,7 @@ console.log("ENV CHECK:", process.env.EXPO_PUBLIC_APPWRITE_ENDPOINT);
 
 const createClient = () => {
     const endpoint = process.env.EXPO_PUBLIC_APPWRITE_ENDPOINT;
+
     const projectId = process.env.EXPO_PUBLIC_APPWRITE_PROJECT_ID;
 
     console.log("ENDPOINT:", endpoint);
@@ -29,8 +30,8 @@ const createClient = () => {
 };
 
 
-const client = createClient();
+export const client = createClient();
 
 export const account = new Account(client);
 export const avatars = new Avatars(client);
-export const database = new Databases(client)
+export const databases = new Databases(client)
