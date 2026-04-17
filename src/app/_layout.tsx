@@ -7,6 +7,7 @@ import { StatusBar } from "react-native";
 import Toast from "react-native-toast-message";
 
 
+
 export default function RootLayout() {
 
 
@@ -19,7 +20,8 @@ export default function RootLayout() {
         // barStyle={statusBarStyle}
         // showHideTransition={statusBarTransition}
         />
-        <Stack   >
+
+        <Stack>
 
           <Stack.Screen name="(auth)" options={{ headerShown: false }} />
           <Stack.Screen name="(dashboard)" options={{ headerShown: false }} />
@@ -27,6 +29,7 @@ export default function RootLayout() {
           <Stack.Screen name="screen" options={{ headerShown: false }} />
 
         </Stack>
+
       </BookProvider>
       <Toast position="top" />
     </ContextProvider >

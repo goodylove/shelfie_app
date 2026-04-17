@@ -15,6 +15,7 @@ interface Books {
   title: string;
   author: string;
   description: string;
+  id?: string
 }
 
 const BookContext = createContext<BookContextType | null>(null);
@@ -58,10 +59,10 @@ function BookProvider({ children }: { children: React.ReactNode }) {
     }
   }
 
-  async function getBookById() {}
-  async function updateBook(bookId: string, updatedBook: Books) {}
+  async function getBookById() { }
+  async function updateBook(bookId: string, updatedBook: Books) { }
 
-  async function deleteBook(bookId: string) {}
+  async function deleteBook(bookId: string) { }
 
   React.useEffect(() => {
     if (!user) {
