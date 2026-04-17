@@ -1,15 +1,19 @@
 import React, { createContext, useContext, useState } from "react";
-import { databases } from "../../lib/appwrite";
+import { databases, client } from "../../lib/appwrite";
 import { ID, Permission, Query, Role } from "react-native-appwrite";
 import { useUser } from "./userContext";
 
+
+
+const dataBaseId = process.env.EXPO_PUBLIC_APPWRITE_DATABASE_ID
+const collectionId = process.env.EXPO_PUBLIC_APPWRITE_BOOKS_COLLECTION_ID
 interface BookContextType {
   books: Books[];
   createBook: (book: Books) => Promise<void>;
   getBooks: () => Promise<void>;
-  getBookById: (bookId: string) => Promise<void>;
+  getBookById: (bookId: string) => Promise<any>;
   updateBook: (bookId: string, updatedBook: Books) => Promise<void>;
-  deleteBook: (bookId: string) => Promise<void>;
+  deleteBook: (bookId: string) => Promise<any>;
 }
 interface Books {
   title: string;
@@ -27,9 +31,8 @@ function BookProvider({ children }: { children: React.ReactNode }) {
   async function createBook(book: Books) {
     try {
       const newBook = await databases.createDocument({
-        databaseId: process.env.EXPO_PUBLIC_APPWRITE_DATABASE_ID ?? "",
-        collectionId:
-          process.env.EXPO_PUBLIC_APPWRITE_BOOKS_COLLECTION_ID ?? "",
+        databaseId: dataBaseId ?? "",
+        collectionId: collectionId ?? "",
         documentId: ID.unique(),
         data: { ...book, userId: user.$id },
         permissions: [
@@ -59,12 +62,43 @@ function BookProvider({ children }: { children: React.ReactNode }) {
     }
   }
 
-  async function getBookById() { }
+  //@ts-ignore
+  async function getBookById(id) {
+
+
+    try {
+      const getBook = await databases.getDocument({
+        databaseId: dataBaseId ?? "",
+        collectionId: collectionId ?? "",
+        documentId: id
+      })
+      return getBook
+    } catch (error) {
+      throw error
+
+    }
+  }
   async function updateBook(bookId: string, updatedBook: Books) { }
 
-  async function deleteBook(bookId: string) { }
+  async function deleteBook(bookId: string) {
+
+    try {
+      await databases.deleteDocument({
+        databaseId: dataBaseId ?? "",
+        collectionId: collectionId ?? "",
+        documentId: bookId
+      })
+      // return getBook
+    } catch (error) {
+      throw error
+
+    }
+  }
 
   React.useEffect(() => {
+    // @ts-ignore
+    let unsubscribe;
+    const channel = `databases.${dataBaseId}.collections.${collectionId}.documents`
     if (!user) {
       setBooks([]);
       return;
@@ -72,7 +106,27 @@ function BookProvider({ children }: { children: React.ReactNode }) {
 
     (async () => {
       await getBooks();
+      // @ts-ignore
+      unsubscribe = client.subscribe(channel, (response) => {
+        const { payload, events } = response
+
+        if (events[0].includes('create')) {
+          // @ts-ignore
+          setBooks((prevBooks) => [...prevBooks, payload])
+        }
+
+        if (events[0].includes('delete')) {
+          // @ts-ignore
+          setBooks((prevBooks) => prevBooks.filter(b => b.$id !== payload.$id));
+        }
+      })
     })();
+
+
+    return () => {
+      // @ts-ignore
+      if (unsubscribe) unsubscribe()
+    }
   }, [user]);
   return (
     <BookContext.Provider

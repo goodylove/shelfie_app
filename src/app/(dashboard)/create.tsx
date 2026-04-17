@@ -4,6 +4,7 @@ import ThemedText from "@/components/ThemedText";
 import ThemedTextInput from "@/components/ThemedTextInput";
 import ThemeView from "@/components/ThemeView";
 import { useBooks } from "@/context/bookContext";
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Keyboard, StyleSheet, TouchableWithoutFeedback } from "react-native";
 import Toast from "react-native-toast-message";
@@ -13,6 +14,7 @@ function Create() {
     const [author, setAuthor] = useState<string>("");
     const [description, setDescription] = useState<string>("");
     const [loading, setLoading] = useState(false);
+    const router = useRouter();
 
     const { createBook } = useBooks();
 
@@ -42,6 +44,7 @@ function Create() {
             setDescription("");
             setTitle("");
             setLoading(false);
+            router.replace("/books");
         } catch (error) {
             Toast.show({
                 type: "error",
@@ -82,7 +85,11 @@ function Create() {
                 />
                 <Spacer height={45} />
 
-                <ThemedButton style={styles.btn} onPress={handleCreateBook} disable={loading}>
+                <ThemedButton
+                    style={styles.btn}
+                    onPress={handleCreateBook}
+                    disable={loading}
+                >
                     <ThemedText>{loading ? "Savings...." : "Create"}</ThemedText>
                 </ThemedButton>
             </ThemeView>
